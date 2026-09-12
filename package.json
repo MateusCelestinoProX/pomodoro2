@@ -1,0 +1,9 @@
+{
+  "name": "pomodoro-xxx-minimal",
+  "version": "1.0.0",
+  "description": "App Pomodoro Minimalista inspirado no XXX OS com motor Pomatez e Analytics/Sincronização do Time OS",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js"
+  }
+}
