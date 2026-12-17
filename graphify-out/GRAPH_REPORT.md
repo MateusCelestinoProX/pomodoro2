@@ -1,25 +1,27 @@
-# Graph Report - pomodoro-xxx-minimal  (2026-09-12)
+# Graph Report - pomodoro2  (2026-12-17)
 
 ## Corpus Check
-- 6 files · ~557,400 words
+- 7 files · ~558,130 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 117 nodes · 278 edges · 11 communities (10 shown, 1 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.85)
+- 132 nodes · 292 edges · 8 communities
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 13 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `24a41ee7`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
-- renderFullAnalytics
+- 🌟 Destaques & Funcionalidades
 - setMode
-- setupEventListeners
 - package.json
 - webgl-backgrounds.js
 - serve.js
 - applyChromaTheme
 - initBackgroundSystem
-- initCloudSync
-- recordSessionHistory
 - app.js
 
 ## God Nodes (most connected - your core abstractions)
@@ -36,32 +38,28 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `setupEventListeners()` --indirect_call--> `togglePlayPause()`  [INFERRED]
-  app.js → app.js  _Bridges community 1 → community 2_
-- `setupEventListeners()` --indirect_call--> `resetCurrentTimer()`  [INFERRED]
-  app.js → app.js  _Bridges community 10 → community 2_
+  app.js → app.js  _Bridges community 1 → community 10_
 - `initTimer()` --calls--> `initBackgroundSystem()`  [EXTRACTED]
   app.js → app.js  _Bridges community 7 → community 10_
 - `setMode()` --calls--> `applyModeChromaAccent()`  [EXTRACTED]
   app.js → app.js  _Bridges community 6 → community 1_
 - `setChromaPreset()` --calls--> `showToast()`  [EXTRACTED]
   app.js → app.js  _Bridges community 6 → community 7_
+- `initTimer()` --calls--> `initChromaSystem()`  [EXTRACTED]
+  app.js → app.js  _Bridges community 6 → community 10_
 
 ## Import Cycles
 - None detected.
 
-## Communities (11 total, 1 thin omitted)
+## Communities (8 total, 0 thin omitted)
 
-### Community 0 - "renderFullAnalytics"
-Cohesion: 0.25
-Nodes (8): calculateKPIs(), renderFocusBreakRatio(), renderFullAnalytics(), renderHeatmapGrid(), renderProductiveHoursGrid(), renderResumoCards(), renderSvgTrendChart(), renderTaskBreakdown()
+### Community 0 - "🌟 Destaques & Funcionalidades"
+Cohesion: 0.13
+Nodes (14): 1. 🩸 Design System & Central Cromática, 2. 🌀 Fundos Dinâmicos & WebGL OGL Shaders, 3. ☕ Botão Break & Métricas Reais, 4. 📊 Dashboard Fullscreen de Vidro Claro, 5. ☁️ Sincronização Supabase Cloud & Local, 6. 📱 Otimização Mobile Web, 🚀 Como Executar Localmente, 🌟 Destaques & Funcionalidades (+6 more)
 
 ### Community 1 - "setMode"
-Cohesion: 0.27
-Nodes (13): AudioSynthesizer, broadcastActiveSession(), handlePhaseCompletion(), pauseTimer(), setMode(), skipPhase(), startTimer(), stopTimer() (+5 more)
-
-### Community 2 - "setupEventListeners"
-Cohesion: 0.53
-Nodes (6): closeAllModals(), openModal(), renderCronogramaTimeline(), saveSettingsFromUI(), setDockActive(), setupEventListeners()
+Cohesion: 0.19
+Nodes (18): AudioSynthesizer, broadcastActiveSession(), getModeLabel(), handlePhaseCompletion(), pauseTimer(), recordSessionHistory(), resetCurrentTimer(), setMode() (+10 more)
 
 ### Community 3 - "package.json"
 Cohesion: 0.29
@@ -83,27 +81,22 @@ Nodes (15): applyChromaTheme(), applyModeChromaAccent(), darkenHex(), hexToRgb()
 Cohesion: 0.44
 Nodes (10): applyBackground(), applyBackgroundEffects(), getCategoryDisplayName(), getCategoryPool(), initBackgroundSystem(), renderBgGallery(), restartDynamicBgTimer(), saveBgSettings() (+2 more)
 
-### Community 8 - "initCloudSync"
-Cohesion: 0.67
-Nodes (3): initCloudSync(), pullCloudHistory(), updateSyncIndicator()
-
 ### Community 10 - "app.js"
-Cohesion: 0.23
-Nodes (12): AppState, CHROMA_PRESETS, getModeLabel(), initTimer(), loadStoredHistory(), loadStoredSettings(), resetCurrentTimer(), soundEngine (+4 more)
+Cohesion: 0.16
+Nodes (26): AppState, calculateKPIs(), CHROMA_PRESETS, closeAllModals(), initCloudSync(), initTimer(), loadStoredHistory(), loadStoredSettings() (+18 more)
 
 ## Knowledge Gaps
-- **17 isolated node(s):** `SUPABASE_CONFIG`, `VAST_WALLPAPERS_DB`, `CHROMA_PRESETS`, `AppState`, `soundEngine` (+12 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 22 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **28 isolated node(s):** `SUPABASE_CONFIG`, `VAST_WALLPAPERS_DB`, `CHROMA_PRESETS`, `AppState`, `soundEngine` (+23 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 34 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `AudioSynthesizer` connect `setMode` to `app.js`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `setupEventListeners()` connect `setupEventListeners` to `renderFullAnalytics`, `setMode`, `initBackgroundSystem`, `initCloudSync`, `app.js`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
 - **Are the 5 inferred relationships involving `setupEventListeners()` (e.g. with `resetCurrentTimer()` and `saveSettingsFromUI()`) actually correct?**
   _`setupEventListeners()` has 5 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `SUPABASE_CONFIG`, `VAST_WALLPAPERS_DB`, `CHROMA_PRESETS` to the rest of the system?**
-  _17 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _28 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `🌟 Destaques & Funcionalidades` be split into smaller, more focused modules?**
+  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._

@@ -1,13 +1,10 @@
 {
-  "0": "renderFullAnalytics",
+  "0": "🌟 Destaques & Funcionalidades",
   "1": "setMode",
-  "2": "setupEventListeners",
   "3": "package.json",
   "4": "webgl-backgrounds.js",
   "5": "serve.js",
   "6": "applyChromaTheme",
   "7": "initBackgroundSystem",
-  "8": "initCloudSync",
-  "9": "recordSessionHistory",
   "10": "app.js"
 }
